@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>меню кафе</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <section class="hero">
+        <h1>наше меню</h1>
+        <input type="checkbox" id="menuToggle" style="display: none;">
+<label for="menuToggle" id="hamburgerBtn" class="hamburger">&#9776;</label>
+<nav id="mainNav">
+    <a href="index.html" class="hero-btn">Главная</a>
+    <a href="contacts.html" class="hero-btn">Контакты</a>
+    <a href="reviews.html" class="hero-btn">  Отзывы</a>
+</nav>
+    </section>
+
+<div class="menu-container">
+<div class="card reveal">
+<img src= "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Pizza_Margherita_stu_spivack.jpg/1280px-Pizza_Margherita_stu_spivack.jpg"
+alt="Пицца Маргарита"
+class="card-img">
+<h3>Пицца Маргарита</h3>
+<p class="price">500 руб.</p>
+<button onclick="order()">заказать</button>
+</div>
+<div class="card reveal">
+<img src="https://vsh25.net/wp-content/uploads/2025/04/delicious-pasta-plate-scaled.jpg" 
+alt=Паста карбонара 
+class="card-img">
+<h3>Паста карбонара</h3>
+<p class="price">450 руб.</p>
+<button onclick="order()">заказать</button>
+</div>
+<div class="card reveal">
+<img src="https://avatars.mds.yandex.net/i?id=5a463fb46fac6ef5e465f1664ea38bcf6211b7c4-5602402-images-thumbs&n=13" 
+alt="зеленый чай"
+class="card-img">
+<h3>Зеленый чай</h3>
+<p class="price">150 руб.</p>
+<button onclick="order()">заказать</button>
+</div>
+    <div class="card reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=386cc19f97ed93b9449c7c965c7377f50af84646-4371710-images-thumbs&n=13"
+        alt="Фруктовый салат"
+        class="card-img">
+        <h3>Фруктовый салат</h3>
+        <p class="price">200 руб.</p>
+        <button onclick="order()">заказать</button>
+</div>
+</div>
+<button class="btn-up" onclick="scrollToTop()">&uarr;</button>
+<script>
+    function order(){
+        alert(' Спасибо за заказ! Мы вам перезвоним.')
+    }
+    function scrollToTop(){
+        window.scrollTo({top: 0, behavior:'smooth'})
+    }
+    function revealOnScroll() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(el => {
+            const windowHeight = window.innerHeight;
+            const top = el.getBoundingClientRect().top;
+            if (top < windowHeight - 50) {
+                el.classList.add('visible');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+</script>
+</body>
+</html>
